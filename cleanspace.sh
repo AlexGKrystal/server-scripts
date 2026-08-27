@@ -33,20 +33,12 @@ echo "maldetect session files..."
 rm -rf /usr/local/maldetect/sess/*
 echo "Clearing cPanel restore files..."
 rm -rf /home/cprestore/*
-echo "Clearing MySQL Backup backup folder (often created for upgrades)..."
-rm -rf /mysqlbkp
 echo "Clearing error_log files..."
-find /home/ -type f -name "error_log" -delete
-find /home/*/logs -type f -name "*.php.error.log" -delete
+find /home -maxdepth 4 \( -name "error_log" -o -name "*.php.error.log" -o -name "php_error.log" \) -type f -delete
 echo "Clearing debug.log files..."
 find /home/ -type f -name "debug.log" -exec rm {} \;
 echo "Clearing Cpanel move files..."
 rm -rf /home/cpmove*
-echo "Clearing atop log files older than 2 days..."
-find /var/log/atop/ -mtime +2 -exec rm {} \;
-echo "Clearing unison.tmp files..."
-find /home/ -name "*.unison.tmp" > /root/unisontmp.log
-for u in `cat unisontmp.log`;do rm -rf $u;done
 
 echo "Searching for cPanel Backups over 31 days old..."
 find /home/* -maxdepth 1 -name "backup-*.tar.gz" -type f -ctime +31 -exec rm {} \;
