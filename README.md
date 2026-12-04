@@ -54,6 +54,11 @@ curl https://raw.githubusercontent.com/AlexGKrystal/server-scripts/main/jetbacku
 bash -c "$(wget -qO - https://raw.githubusercontent.com/AlexGKrystal/server-scripts/main/cleanspace.sh)"
 ```
 
+###### clear actionscheduler tables against All DBs on a server
+```
+bash -c "$(wget -qO - https://raw.githubusercontent.com/AlexGKrystal/server-scripts/main/clean-actionscheduler-tables.sh)" _ --live
+```
+
 ## Installs
 
 ###### Installing Elasticsearch 7
